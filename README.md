@@ -7,7 +7,7 @@
 - 记录（已见鸟种、去过的日程）只存在本机 localStorage，可在“我的”里导出 / 导入 JSON。
 - 天气：页面直接请求 Open-Meteo，结果缓存在本机。
 
-纯静态，无构建步骤：改 `index.html` 后推送到 `main`，GitHub Actions 自动发布。改了静态文件时把 `sw.js` 里的 `CACHE` 版本号加一。
+纯静态，无构建步骤：改完页面后运行一次本机脚本 `reading/wenkai/refresh.py`，它按内容更新 `fonts/` 和 `sw.js` 里的版本号；推送到 `main` 后 GitHub Actions 自动发布。
 
 ## 来源与许可
 

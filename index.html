@@ -14,8 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./fonts/lxgwwenkaigbscreen/result.min.css">
-<link rel="stylesheet" href="./fonts/lxgwwenkaimonogbscreen/result.min.css">
+<link rel="stylesheet" href="fonts/ui.css">
 <style>
 /* 布局：手机单栏，一屏一个任务；底部固定四个标签（日程 / 图鉴 / 手册 / 我的）。
    配色沿用「慢慢联系」：燕麦（默认）/ 暮紫，各有浅深两套；不用纯白纯黑；无动画；实线细边框。 */
@@ -30,11 +29,11 @@
   --accent-text: #faf7f2;
   --accent-soft: #ebe1d3;
   --accent-strong: #5e4a34;
-  --warn: #9a7a35;
+  --warn: #775c24;
   --illo-ink: #8c7b66;
   --illo-fill: #e8dcc9;
   --font-body: 'LXGW WenKai GB Screen', 'LXGW WenKai Screen', 'LXGW WenKai', 'LXGW WenKai TC', 'Kaiti SC', 'STKaiti', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
-  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai Mono TC', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai GB Screen', 'LXGW WenKai Mono TC', ui-monospace, 'SF Mono', Menlo, monospace;
   --fs-s: 0.8125rem;
   --fs-m: 0.9375rem;
   --fs-b: 1rem;
@@ -47,7 +46,7 @@
 :root[data-palette="dusk"] {
   --bg: #eeecf1; --surface: #f8f7fa; --surface-2: #e6e3ec; --text: #322f3a; --muted: #625e75;
   --border: #dcd8e3; --accent: #645e80; --accent-text: #f8f7fa; --accent-soft: #e3e0ec; --accent-strong: #4a4563;
-  --warn: #8f7738; --illo-ink: #7d7896; --illo-fill: #dfdbea;
+  --warn: #745f2b; --illo-ink: #7d7896; --illo-fill: #dfdbea;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -116,7 +115,7 @@ button { font: inherit; color: inherit; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .chip { display: inline-block; font-size: var(--fs-s); border: 1px solid var(--border); background: var(--bg); border-radius: 6px; padding: 1px 10px; color: var(--text); text-decoration: none; }
 a.chip:hover { border-color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
 .seg button { font-size: var(--fs-s); background: transparent; border: 0; padding: 5px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--border); }
@@ -138,10 +137,11 @@ ol.route li::marker { font-family: var(--font-data); color: var(--muted); }
 ol.route b { font-weight: 700; }
 ul.plain { padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
 .timebox { display: flex; flex-direction: column; gap: 6px; }
-.timeline { position: relative; height: 34px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); overflow: hidden; }
+.timeline { position: relative; height: 38px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); overflow: hidden; }
 .timeline .day { position: absolute; top: 0; bottom: 0; background: var(--surface-2); }
 .timeline .best { position: absolute; top: 6px; bottom: 6px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 4px; }
-.timeline .tick { position: absolute; bottom: 1px; font-family: var(--font-data); font-size: 11px; color: var(--muted); transform: translateX(-50%); }
+.timeline .tick { position: absolute; bottom: 1px; font-family: var(--font-data); font-size: 12px; color: var(--muted); transform: translateX(-50%); }
+.timeline .tick.first { transform: none; margin-left: 4px; }
 .weather { display: flex; flex-direction: column; gap: 8px; }
 .wx-tbl { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
@@ -173,12 +173,10 @@ td.n { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
 .sil .g { stroke: var(--border); stroke-width: 1.2; }
 .sil .k { fill: var(--illo-ink); stroke: none; }
 .big-sil .sil { width: 112px; height: 80px; }
-.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; width: 108px; }
-.months span { height: 14px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); font-family: var(--font-data); font-size: 9px; line-height: 12px; text-align: center; color: var(--muted); }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; width: 100%; max-width: 360px; }
+.months span { height: 26px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); font-family: var(--font-data); font-size: 12px; line-height: 24px; text-align: center; color: var(--muted); }
 .months span.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
 .months span.cur { outline: 1.5px solid var(--text); outline-offset: 0; }
-.months.wide { width: 100%; max-width: 360px; }
-.months.wide span { height: 26px; font-size: 12px; line-height: 24px; }
 .sp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
 .sp-head h1 { font-size: var(--fs-xl); }
 .sp-head .sci { font-style: italic; color: var(--muted); font-size: var(--fs-s); }
@@ -189,7 +187,7 @@ dl.kv dd { margin: 0; }
 .sizebar { position: relative; height: 40px; margin-top: 4px; }
 .sizebar .axis { position: absolute; left: 0; right: 0; top: 18px; border-top: 1px solid var(--border); }
 .sizebar .ref { position: absolute; top: 12px; width: 1px; height: 12px; background: var(--muted); }
-.sizebar .ref span { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.sizebar .ref span { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .sizebar .me { position: absolute; top: 9px; width: 12px; height: 18px; margin-left: -6px; border-radius: 3px; background: var(--accent); }
 .back { align-self: flex-start; }
 
@@ -231,7 +229,6 @@ dl.kv dd { margin: 0; }
   .facts > div:nth-child(3) { border-left: 0; }
   .facts > div:nth-child(n+3) { border-top: 1px solid var(--border); }
   .splist a { grid-template-columns: 48px minmax(0, 1fr); }
-  .splist .months { grid-column: 2; }
   .sil { width: 48px; height: 34px; }
 }
 /* 照片 */
@@ -245,6 +242,14 @@ details > summary { cursor: pointer; color: var(--accent-strong); font-size: var
 details[open] > summary { margin-bottom: 10px; }
 .file-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 @media (max-width: 460px) { .thumb { width: 48px; height: 48px; } }
+
+/* 触屏上的点按高度 */
+@media (pointer: coarse) {
+  .btn, .seg button, .check, summary, select, input[type="search"] { min-height: 44px; }
+  a.chip, button.chip, a.btn, summary { display: inline-flex; align-items: center; justify-content: center; }
+  a.chip, button.chip { min-height: 44px; }
+  .pager a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -541,13 +546,13 @@ const PLANS = [
   route: [['翠湖公园', '绕湖一圈约 40 分钟。先看鸥群，再到湖心安静的水面找潜鸭：深栗色、白眼睛的是白眼潜鸭。'], ['湖边树上', '如果有开花的树，停下来看绣眼鸟。'], ['可选：盘龙江', '沿江步行，鸥群沿河道分布。']],
   prep: ['望远镜', '手套：12 月早上 4–6°C', '图鉴页“红头潜鸭”“白眼潜鸭”“普通秋沙鸭”'],
   care: ['普通秋沙鸭每年数量不稳定，看不到很正常。'] },
-{ id: '12b', m: 12, h: 2, title: '黑颈鹤越冬地：会泽念湖（两天）', sp: ['hjh', 'hh', 'bzy', 'ltya'], best: [7, 9.5],
+{ id: '12b', m: 12, h: 2, title: '黑颈鹤越冬地：会泽念湖（两天）', sp: ['hjh', 'hh', 'bzy', 'ltya'], best: [6.5, 9.5],
   time: '第一天下午到达，16:30–18:30 看鹤群飞回湖边；第二天 6:30–9:30 看出飞。晴天约 7:20–8:15 开始离开夜宿地，下雪或结冰时推迟到上午 11–12 点。',
   route: [['昆明出发', '早上出发，自驾或包车约 4 小时，到会泽县城或大桥乡住宿。'], ['第一天傍晚', '到念湖大坝，看鹤群从农田飞回湖面。'], ['第二天清晨', '天亮前到大坝等待，看鹤群出飞。'], ['返回', '上午 10 点后返程。']],
   prep: ['厚羽绒服、手套、帽子：大坝早晚又冷又大风', '望远镜；有单筒望远镜更好', '提前订好住宿', '头灯：清晨天黑'],
   care: ['不走进农田追鹤，不使用无人机。', '这是可选行程。不想远行的话，本期改去黑龙潭和植物园看林鸟（见 1 月上半月）。'] },
 { id: '1a', m: 1, h: 1, title: '林鸟入门：黑龙潭与植物园', sp: ['hzxs', 'bjzm', 'bhwq', 'hxlwq', 'hylY', 'alxy', 'cn'], best: [9, 11.5],
-  time: '9:00–11:30。1 月是全年日出最晚的时候（约 7:50），林鸟在太阳照进树林后才活跃。',
+  time: '9:00–11:30。1 月是全年日出最晚的时候（约 7:55），林鸟在太阳照进树林后才活跃。',
   route: [['昆明植物园', '沿主路慢走，在灌丛边停下听声音。红嘴相思鸟常在下层，柳莺在树梢。'], ['过马路到黑龙潭公园', '去水边找翠鸟；梅园开花时在梅树下等绣眼鸟。'], ['可选', '安静地远看褐渔鸮，不靠近。']],
   prep: ['望远镜', '手套和帽子：早上约 3°C', '图鉴筛选“林地公园”，把北红尾鸲和红胁蓝尾鸲对比一下'],
   care: ['林鸟动作快：先用眼睛锁定位置，眼睛不离开鸟，再把望远镜举到眼前。'] },
@@ -572,7 +577,7 @@ const PLANS = [
   prep: ['望远镜', '薄外套：3 月白天约 22°C'],
   care: ['春季风大、干燥，带唇膏和水。'] },
 { id: '3b', m: 3, h: 2, title: '春天开始：林鸟鸣唱', sp: ['qq', 'hdb', 'bjzm', 'htcw', 'alxy'], best: [8, 10.5],
-  time: '8:00–10:30。日出提前到 7:20 左右，林鸟开始鸣唱，早上的声音最多。',
+  time: '8:00–10:30。日出提前到 7:10 左右，林鸟开始鸣唱，早上的声音最多。',
   route: [['黑龙潭或植物园', '这一期以“听”为主：听到一种声音，停下来找到发声的鸟。'], ['记录', '把找到的鸟和它的叫声对应记下。']],
   prep: ['望远镜', '手机录音（只录，不外放回放）'],
   care: ['不用外放鸟鸣录音引鸟，会干扰繁殖期的鸟。'] },
@@ -628,9 +633,15 @@ function crowdHtml(c) {
   const one = (n, k) => `<span>${k} <span class="crowd" aria-label="${['', '少', '中', '多'][n]}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span> ${['', '少', '中', '多'][n]}</span>`;
   return `<span class="row" style="gap:4px 14px">${one(c[0], '工作日')}${one(c[1], '周末')}</span>`;
 }
-function monthsHtml(ms, wide) {
+/* 列表里用文字写月份；一段连续的写成“11–3 月” */
+function monthsText(ms) {
+  if (ms.length === SEASON.length) return '整季可见';
+  const runs = []; SEASON.forEach((m, i) => { if (!ms.includes(m)) return; const r = runs[runs.length - 1]; if (r && r[1] === i - 1) r[1] = i; else runs.push([i, i]); });
+  return runs.map(([a, b]) => a === b ? SEASON[a] : `${SEASON[a]}–${SEASON[b]}`).join('、') + ' 月可见';
+}
+function monthsHtml(ms) {
   const cur = new Date().getMonth() + 1;
-  return `<div class="months${wide ? ' wide' : ''}" aria-label="可见月份：${ms.map(m => m + '月').join('、')}">${SEASON.map(m => `<span class="${ms.includes(m) ? 'on' : ''}${m === cur ? ' cur' : ''}">${m}</span>`).join('')}</div>`;
+  return `<div class="months" aria-label="可见月份：${ms.map(m => m + '月').join('、')}">${SEASON.map(m => `<span class="${ms.includes(m) ? 'on' : ''}${m === cur ? ' cur' : ''}">${m}</span>`).join('')}</div>`;
 }
 
 /* 体形示意（线描，表示类别而非具体鸟种） */
@@ -657,7 +668,8 @@ function sil(t) {
 
 /* 大小比较：常用参照鸟 */
 const REFS = [['麻雀', 14], ['鸽子', 32], ['绿头鸭', 58], ['苍鹭', 94]];
-function sizeText(L) {
+function sizeText(L, name) {
+  if (REFS.some(r => r[0] === name)) return '下面用来比较大小的几种参照鸟之一';
   const lower = REFS.filter(r => r[1] <= L).pop(), upper = REFS.find(r => r[1] > L);
   if (!lower) return `比麻雀（14 cm）还小`;
   if (!upper) return `比苍鹭（94 cm）还大`;
@@ -784,12 +796,12 @@ function weatherCard() {
   const todayKey = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
   if (days && ageH < 72) {
     const rows = days.filter(d => d.date >= todayKey).slice(0, 7);
-    body = `<div class="wx-tbl"><table><thead><tr><th>日期</th><th>天气</th><th>气温 ℃</th><th>降水概率</th><th>风 km/h</th><th>上午观鸟</th></tr></thead><tbody>${rows.map(d => {
+    body = `<div class="wx-tbl"><table><thead><tr><th>日期</th><th>上午观鸟</th><th>天气</th><th>气温 ℃</th><th>降水概率</th><th>风 km/h</th></tr></thead><tbody>${rows.map(d => {
       const dt = new Date(d.date + 'T00:00:00'); const wk = '日一二三四五六'[dt.getDay()];
       const good = (d.pop ?? 0) < 40 && (d.wind ?? 0) < 20;
-      return `<tr><td class="n">${dt.getMonth() + 1}/${dt.getDate()} 周${wk}</td><td>${wxText(d.code)}</td><td class="n">${Math.round(d.tmin)}–${Math.round(d.tmax)}</td><td class="n">${d.pop ?? '—'}%</td><td class="n">${Math.round(d.wind ?? 0)}</td><td class="${good ? 'ok' : 'so'}">${good ? '适合' : '可能受影响'}</td></tr>`;
+      return `<tr><td class="n">${dt.getMonth() + 1}/${dt.getDate()} 周${wk}</td><td class="${good ? 'ok' : 'so'}">${good ? '适合' : (d.pop ?? 0) >= 40 ? ((d.wind ?? 0) >= 20 ? '有雨、风大' : '可能有雨') : '风较大'}</td><td>${wxText(d.code)}</td><td class="n">${Math.round(d.tmin)}–${Math.round(d.tmax)}</td><td class="n">${d.pop ?? '—'}%</td><td class="n">${Math.round(d.wind ?? 0)}</td></tr>`;
     }).join('')}</tbody></table></div>
-    <p class="note">预报来源：${esc(weather.source || 'Open-Meteo')}，更新于 ${upd.getMonth() + 1}月${upd.getDate()}日 ${pad(upd.getHours())}:${pad(upd.getMinutes())}${ageH > 30 ? '（已超过一天，可能不准）' : ''}${weatherState === 'error' ? '；刚才重新获取没有成功，显示的是上次的结果' : ''}。“适合”的标准：降水概率低于 40%，最大风速低于 20 km/h。</p>`;
+    <p class="note">预报来源：${esc(weather.source || 'Open-Meteo')}，更新于 ${upd.getMonth() + 1}月${upd.getDate()}日 ${pad(upd.getHours())}:${pad(upd.getMinutes())}${ageH > 30 ? '（已超过一天，可能不准）' : ''}${weatherState === 'error' ? '；刚才重新获取没有成功，显示的是上次的结果' : ''}。降水概率不到 40%、最大风速不到 20 km/h 记为“适合”。</p>`;
   } else {
     const m = today.getMonth() + 1, c = CLIMATE[m];
     body = `<p class="note">${weatherState === 'loading' ? '正在读取预报。' : weatherState === 'error' ? '没有取到预报：网络不通或预报服务没有响应。下次打开页面时会再试。' : '这里还没有近期预报。'}${c ? `本月长期平均：最高约 ${c[0]}°C，最低约 ${c[1]}°C，月降水约 ${c[2]} mm。` : ''}出门前可在中国天气网查看昆明预报：<a href="http://www.weather.com.cn/weather/101290101.shtml" target="_blank" rel="noopener">weather.com.cn/weather/101290101.shtml</a></p>`;
@@ -805,7 +817,7 @@ function timeline(p, st) {
     <div class="timeline" role="img" aria-label="日出 ${hm(st.rise)}，日落 ${hm(st.set)}，建议 ${hm(p.best[0] * 60)} 到 ${hm(p.best[1] * 60)}">
       <div class="day" style="left:${x(rise)};width:calc(${x(set)} - ${x(rise)})"></div>
       <div class="best" style="left:${x(p.best[0])};width:calc(${x(p.best[1])} - ${x(p.best[0])})"></div>
-      ${[6, 9, 12, 15, 18].map(h => `<span class="tick" style="left:${x(h)}">${h}</span>`).join('')}
+      ${[6, 9, 12, 15, 18].map(h => `<span class="tick${h === lo ? ' first' : ''}" style="left:${x(h)}">${h}</span>`).join('')}
     </div>
     <span class="note">浅色底：日出到日落；框：建议时段 ${hm(p.best[0] * 60)}–${hm(p.best[1] * 60)}</span></div>`;
 }
@@ -870,7 +882,7 @@ function renderGuide() {
   $('#guide-now').checked = guideFilter.now;
   v.querySelectorAll('[data-env]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.env === guideFilter.env)));
   $('#guide-count').textContent = list.length ? `显示 ${list.length} 种，已见 ${list.filter(s => log.seen[s.id]).length} 种` : '没有符合条件的鸟种。可以清空搜索框，或把生境切换为“全部”。';
-  $('#guide-list').innerHTML = list.map(s => `<li><a href="#guide/${s.id}">${thumbHtml(s)}<div><div class="sp-name">${s.n}${log.seen[s.id] ? ' <span class="seen-mark">已见</span>' : ''}</div><div class="sp-meta">${ENV[s.env]} · ${s.len} cm · ${s.f}${s.prot ? ' · ' + s.prot : ''}</div></div>${monthsHtml(s.m)}</a></li>`).join('');
+  $('#guide-list').innerHTML = list.map(s => `<li><a href="#guide/${s.id}">${thumbHtml(s)}<div><div class="sp-name">${s.n}${log.seen[s.id] ? ' <span class="seen-mark">已见</span>' : ''}</div><div class="sp-meta">${ENV[s.env]} · ${s.len} cm · ${s.f}${s.prot ? ' · ' + s.prot : ''}</div><div class="sp-meta">${monthsText(s.m)}</div></div></a></li>`).join('');
   $('#guide-list').hidden = !list.length;
 }
 function renderSpecies(s) {
@@ -879,9 +891,9 @@ function renderSpecies(s) {
     <article class="card">
       ${photoHtml(s)}
       <div class="sp-head"><div><h1 id="h-guide">${s.n}</h1><p class="sci">${s.sci}</p></div><div class="big-sil">${sil(s.t)}</div></div>
-      <dl class="kv"><dt>体长</dt><dd><span class="num">${s.len}</span> cm · ${sizeText(s.L)}</dd><dt>生境</dt><dd>${ENV[s.env]}</dd><dt>易见程度</dt><dd>${s.f}</dd>${s.prot ? `<dt>保护级别</dt><dd>${s.prot}</dd>` : ''}</dl>
+      <dl class="kv"><dt>体长</dt><dd><span class="num">${s.len}</span> cm · ${sizeText(s.L, s.n)}</dd><dt>生境</dt><dd>${ENV[s.env]}</dd><dt>易见程度</dt><dd>${s.f}</dd>${s.prot ? `<dt>保护级别</dt><dd>${s.prot}</dd>` : ''}</dl>
       ${sizeBar(s.L)}
-      <div><span class="label">可见月份</span><div style="margin-top:6px">${monthsHtml(s.m, true)}</div></div>
+      <div><span class="label">可见月份</span><div style="margin-top:6px">${monthsHtml(s.m)}</div></div>
     </article>
     <section class="card"><h2>怎么认</h2><ul class="marks">${s.marks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
     <section class="card"><h2>容易混淆</h2><p>${esc(s.sim)}</p></section>
@@ -920,7 +932,7 @@ const MANUAL = [
   <p>看到鸟时先看，不要急着翻手机。离开以后再对照图鉴。</p>` },
 { id: 'time', t: '什么时候去', d: '昆明冬天日出晚', body: `
   <p>鸟在日出后两到三小时、日落前两小时最活跃。</p>
-  <p>昆明在北京时间所在时区的西边，冬天日出比北京晚很多：11 月初约 7:20，1 月初约 7:50，4 月底约 6:40。所以冬天“早上观鸟”其实是 8:30–10:30，不需要天不亮出门。</p>
+  <p>昆明在北京时间所在时区的西边，冬天日出比北京晚很多：11 月初约 7:20，1 月初约 7:55，4 月底约 6:35。所以冬天“早上观鸟”其实是 8:30–10:30，不需要天不亮出门。</p>
   <p>“日程”页的时段条按每期中间那天的日出日落画出，建议时段用框标出。</p>
   <h3>天气</h3><p>小雨天水鸟照样在，但光线差、颜色难辨。大风天林鸟躲在树丛里，水面起浪，潜鸭难看清。晴天中午光线太硬，颜色反而发白。</p>` },
 { id: 'etiquette', t: '观鸟规范', d: '不打扰鸟，也不打扰人', body: `
@@ -957,7 +969,7 @@ function renderManual() {
     const i = MANUAL.indexOf(sec);
     v.innerHTML = `<a class="btn quiet back" href="#manual">返回目录</a>
       <article class="card"><span class="label">手册 · ${i + 1} / ${MANUAL.length}</span><h1 id="h-manual" style="font-size:var(--fs-xl)">${sec.t}</h1><div class="prose">${sec.body}</div></article>
-      <div class="row" style="justify-content:space-between">${i > 0 ? `<a href="#manual/${MANUAL[i - 1].id}">上一节：${MANUAL[i - 1].t}</a>` : '<span></span>'}${i < MANUAL.length - 1 ? `<a href="#manual/${MANUAL[i + 1].id}">下一节：${MANUAL[i + 1].t}</a>` : ''}</div>`;
+      <div class="row pager" style="justify-content:space-between">${i > 0 ? `<a href="#manual/${MANUAL[i - 1].id}">上一节：${MANUAL[i - 1].t}</a>` : '<span></span>'}${i < MANUAL.length - 1 ? `<a href="#manual/${MANUAL[i + 1].id}">下一节：${MANUAL[i + 1].t}</a>` : ''}</div>`;
     return;
   }
   v.innerHTML = `<header class="pagehead"><h1 id="h-manual">教程手册</h1><p class="sub">第一次观鸟可以按顺序读，之后当作查阅</p></header>
